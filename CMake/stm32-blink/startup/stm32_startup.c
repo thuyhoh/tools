@@ -7,14 +7,14 @@
 #define STACK_START 	SRAM_END
 
 extern uint32_t _etext;
-extern uint21_t _sdata;
-extern uint21_t _edata;
+extern uint32_t _sdata;
+extern uint32_t _edata;
 
-extern uint21_t _sbss;
-extern uint21_t _ebss;
+extern uint32_t _sbss;
+extern uint32_t _ebss;
 
 // prototype of main
-int mainn(void);
+int main(void);
 
 // function prototypes of  STM32F407x
 
@@ -224,14 +224,14 @@ void Reset_Handler(void)
 	uint32_t i;
 	for(i = 0; i< size; i++)
 	{
-		*pDst++ *pSrc++;
+		*pDst++ = *pSrc++;
 	}
 	// init the .bss section to zero in SRAM
 	size = &_ebss - &_sbss;
 	pDst = (uint8_t *)&_sbss;
 	for(i = 0; i< size; i++)
 	{
-		*pDst++ 0;
+		*pDst++ = 0;
 	}
 	// call init function of standard libraty (std ...)
 	// call main()

@@ -1,0 +1,31 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+
+# Tránh CMake cố gắng link thành file chạy được trên máy tính khi test compiler
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+# Khai báo cross-compiler
+set(CMAKE_C_COMPILER   arm-none-eabi-gcc)
+set(CMAKE_CXX_COMPILER arm-none-eabi-g++)
+set(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
+set(CMAKE_OBJCOPY      arm-none-eabi-objcopy)
+set(CMAKE_SIZE         arm-none-eabi-size)
+
+# Đường dẫn tìm kiếm chỉ trong sysroot (nếu có)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+# Cờ lõi mặc định cho Cortex-M (chỉnh lại nếu chip của bạn là M0/M3/M7/FPU khác)
+set(MCU_CPU_FLAGS "-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard")
+
+set(CMAKE_C_FLAGS_INIT   "${MCU_CPU_FLAGS}")
+set(CMAKE_ASM_FLAGS_INIT "${MCU_CPU_FLAGS} -x assembler-with-cpp")
+
+# Cho phép CMake test compiler ở chế độ bare-metal (không cần link crt0 lúc check)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
